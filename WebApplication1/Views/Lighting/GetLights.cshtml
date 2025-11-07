@@ -1,0 +1,68 @@
+﻿@model IEnumerable<WebApplication1.Models.LightsDetails>
+
+@{
+    ViewBag.Title = "Lighting Products";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-light fw-bold">Our Lighting Products</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-warning text-center">
+            ⚠️ No products available right now. Please check again later!
+        </div>
+    }
+    else
+    {
+        <div class="product-grid">
+            @foreach (var light in Model)
+            {
+                <div class="product-card">
+                    <a href="javascript:void(0);" class="light-link" data-id="@light.LightID">
+                        <img src="@Url.Content("~/Content/Images/" + light.ImagePath)"
+                             alt="@light.LightName" class="img-fluid" />
+                    </a>
+
+                    <div class="product-info">
+                        <h5>@light.LightName</h5>
+                        <p>@light.Description</p>
+                        <p class="product-price">₹@light.Price</p>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<!-- Placeholder for AJAX-loaded details -->
+<div id="lightDetailsModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content bg-dark text-white">
+            <div class="modal-header border-0">
+                <h5 class="modal-title">Light Details</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="lightDetailsBody">
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    debugger
+    $(document).ready(function () {
+        $(".light-link").on("click", function () {
+            var lightId = $(this).data("id");
+            $.ajax({
+                url: '@Url.Action("Details","Lighting")',
+                type: "GET",
+                data: { id: lightId },
+                success: function (response) {
+                    $("#lightDetailsBody").html(response),
+                        $("#lightDetailsModal").modal("show");
+                },
+            });
+        });
+    });
+</script>

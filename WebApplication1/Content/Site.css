@@ -1,0 +1,116 @@
+﻿/* ---------- Page Basics ---------- */
+body {
+    background-color: #121212;
+    color: #fff;
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- Product Grid ---------- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    justify-items: center;
+    align-items: stretch;
+    width: 100%;
+    margin: 0 auto;
+    max-width: 1400px;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1200px) {
+    .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .product-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+/* ---------- Product Card ---------- */
+.product-card {
+    border: 1px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #1e1e1e;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    max-width: 260px;
+}
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+    }
+
+    /* ---------- Product Image ---------- */
+    .product-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+/* ---------- Product Info ---------- */
+.product-info {
+    padding: 15px;
+    text-align: center;
+}
+
+    .product-info h5 {
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 8px;
+    }
+
+    .product-info p {
+        margin: 4px 0;
+        color: #ccc;
+        font-size: 0.9rem;
+    }
+
+/* ---------- Price ---------- */
+.product-price {
+    font-size: 1.1rem;
+    color: #28a745;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* ---------- Buttons ---------- */
+.product-buttons .btn {
+    font-weight: 600;
+    border-radius: 20px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+    .product-buttons .btn:hover {
+        transform: scale(1.05);
+    }
+
+/* ---------- Title Styling ---------- */
+h2 {
+    color: #ffc107;
+    letter-spacing: 1px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    background-color: #000;
+}
